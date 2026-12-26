@@ -43,7 +43,8 @@
     "semver@7": "7.8.6",
     "sharp": "0.35.6",
     "basic-ftp": "6.2.4",
-    "braces@3": "3.0.3"
+    "braces@3": "3.0.3",
+    "tar-fs@3": "3.1.5"
   },
   "engines": {
     "node": "24.x"
