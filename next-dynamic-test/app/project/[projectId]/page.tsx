@@ -1,9 +1,8 @@
-"use client";
-// import { useParams } from "next/navigation";
 interface PageProps {
-  params: { projectId: string };
+  params: Promise<{ projectId: string }>;
 }
-export default function Page({ params }: PageProps) {
-    // const useThisParam = useParams<{ projectId: string }>();
-  return <p className="text-white bg-black">TESTIGGGG {params?.projectId} Hi</p>;
+
+export default async function Page({ params }: PageProps) {
+  const { projectId } = await params;
+  return <p className="text-white bg-black">TESTIGGGG {projectId} Hi</p>;
 }
