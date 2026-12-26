@@ -14,8 +14,9 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
     const { projectId, environment }: PdfGenerationRequestData = req.body;
     const siteUrl = environment === 'production' ? SITE_URL_PROD : SITE_URL_DEV;
 
+    let browser: Awaited<ReturnType<typeof puppeteer.launch>> | undefined;
     try {
-        const browser = await puppeteer.launch();
+        browser = await puppeteer.launch();
         const page = await browser.newPage();
         const puppeteerAccessToken = process.env.PUPPETEER_ACCESS_TOKEN || "";
         if (!puppeteerAccessToken) {
@@ -28,10 +29,11 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
         await page.goto(endpointUrl, { waitUntil: 'domcontentloaded' });
         await page.waitForSelector('#proposal');
         const pdfBuffer = await page.pdf({ format: 'A4' });
-        await browser.close();
-        res.status(200).json({ pdfBase64: pdfBuffer.toString('base64') });
+        res.status(200).json({ pdfBase64: Buffer.from(pdfBuffer).toString('base64') });
     } catch (error) {
         console.error('Error generating PDF:', error);
         res.status(500).json({ error: 'Error generating PDF' });
+    } finally {
+        await browser?.close().catch(() => console.error('PDF browser cleanup failed'));
     }
 }
