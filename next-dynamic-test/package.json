@@ -44,5 +44,8 @@
     "sharp": "0.35.6",
     "basic-ftp": "6.2.4",
     "braces@3": "3.0.3"
+  },
+  "engines": {
+    "node": "24.x"
   }
 }
